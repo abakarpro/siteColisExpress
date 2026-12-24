@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %} Home - Colis Express {% endblock  %}
+
+{% block content  %}
+
+     <h2>Colis Express</h2>
+    <p>Bienvenue sur le site de Colis Express</p>
+    {% if nb_colis == 0 %}
+        <p>Il n'a aucun colis dans cet Entrepot</p>
+     {% else %}
+        <hr />
+            Nombre total de colis : {{ nb_colis }} 
+        </p>
+        <p>Nom de l'Entrepot  : <strong>{{nom_entrepot}} </strong></p>
+        <p>
+            <a href="/parcels">Voir les Colis de l'entrepot</a>
+        </p>
+        <p><a href="/register"> + Ajouter un Nouvean Colis</a></p>
+         <p><a href="/tracking">  Suivre un Colis</a></p>
+    {% endif %}
+    <small>Votre colis est entre les bonnes mains</small>
+    
+{% endblock  %}

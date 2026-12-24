@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Tracking - Colis Express{% endblock  %}
+
+{% block content %}
+<h1>Suivi d'un Colis</h1>
+
+<form action="" method="post">
+    {% csrf_token %}
+  <p>
+    <input type="text" name="tracking_number" id="tracking_number" placeholder=" N° de suivi">
+    <button type="submit">Suivre un Colis</button>
+  </p>
+
+  {% if parcel %}
+  <h3>Résultat</h3>
+    <p> {{parcel.tracking_number}} </p>
+    <p>{{parcel.description}} </p>
+    <p> statut : 
+        {% if parcel.status == 0 %}
+        <span>Enregistré</span>
+        {% elif parcel.status == 1 %}
+        <span>Envoyé</span>
+        {% elif parcel.status == 2 %}
+        <span>Livré</span>
+        {% endif %} 
+     </p>
+    
+  {% elif error %}
+     <p> Error : {{error}} </p>
+  {% endif %}
+  
+ 
+  <p>
+    <a href="/">Revenir à l'accueil</a>
+  </p>
+</form>
+{% endblock %}
